@@ -571,22 +571,10 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 
 <script>
 /* =====================================================================
-   夢カナポータル プロトタイプ
+   夢カナポータル プロトタイプ（デモ）
    ---------------------------------------------------------------------
-   ※ 本番では下記デモデータを Zoho CRM API から取得します。
-     各フィールドのコメントは Zoho CRM Contacts モジュールの
-     実フィールド api_name に対応しています。
-       memberNo      ← ID1（システム予約ID）
-       course        ← Course
-       destination   ← Destination ＋ field15（渡航都市）
-       departureDate ← ADMIN（決定渡航日）/ Departure_Date（仮渡航日）
-       contractDate  ← Contract_Day
-       status        ← field48（ステータス）＋ 進捗ステップ
-       english       ← YenglishStartDate / YenglishEndDate / YenglishDuration
-       nativeCamp    ← Native_Camp_Status / NCStartDate / NCEndDate / NCDuration
-       appointments  ← Appointments__s（Appointment_For = 自分のContact）
-       events        ← Events（Who_Id = 自分のContact）
-       todos         ← Tasks（Who_Id = 自分のContact）
+   ※ 本デモのデータはすべてダミーです。実在の会員情報は含みません。
+     本番では会員情報・予約・予定・タスク等をCRM/APIから取得する想定です。
    ===================================================================== */
 
 const TODAY = new Date();
@@ -639,7 +627,7 @@ const ENGLISH_LESSONS = [
   {no:9,  t:"Phone & Message — 電話・メッセージ対応", date:addDays(-23), pts:["電話の聞き取りのコツ","折り返し依頼の表現","SMS/チャットの略語"]},
 ];
 
-/* ---- デモ会員データ（本番: Zoho CRM Contacts から取得） ---- */
+/* ---- デモ会員データ（すべてダミー。本番はCRM/APIから取得） ---- */
 const USERS = {
   "23857": {
     pw:"yumekana", name:"佐藤 美咲", kana:"サトウ ミサキ",
@@ -1004,7 +992,7 @@ function switchTab(id){
 document.getElementById("learn-tabs").addEventListener("click",e=>{
   const b=e.target.closest(".tab");if(b)switchTab(b.dataset.tab);
 });
-/* 課題提出はGoogleフォーム経由。フォーム回答（→スプレッドシート→Zoho/ポータル同期）を受信する想定 */
+/* 課題提出はGoogleフォーム経由。フォーム回答を受信して反映する想定 */
 const ASSIGNMENT_FORM_URL = "https://forms.gle/XXXXXXXXXXXX"; // 本番では月次課題のGoogleフォームURL
 function getSubmissions(){return store.get("submissions",[{month:"2026-05",via:"Googleフォーム",file:"5月課題エッセイ（フォーム回答）",status:"フィードバック済",fb:"構成が良くなりました。次は接続詞のバリエーションを増やしましょう！"}])}
 function renderLearning(){
@@ -1155,8 +1143,8 @@ function renderProfile(){
 
 /* ===================== AI相談所 =====================
    デモではキーワードルール＋会員データで回答を生成。
-   本番では Claude API 等 + 社内ナレッジ(RAG) + Zoho CRMの
-   本人データを参照するチャットボットに差し替える。 */
+   本番では AI + 社内ナレッジ(RAG) + 会員の本人データを
+   参照するチャットボットに差し替える想定。 */
 let aiOpened=false;
 function toggleAI(){
   const c=document.getElementById("ai-chat");
@@ -1269,7 +1257,7 @@ function aiAnswer(q){
     text:`どういたしまして！😊 また何でも聞いてくださいね。${d>=0?`渡航まであと${d}日、一緒にがんばりましょう！`:"現地生活、応援しています！"}`};
 
   return{
-    text:`ご質問ありがとうございます！\nこのデモでは「ビザ」「課題」「レッスン」「渡航日」「保険」「持ち物」「仕事」「英語学習」「カウンセラー」などのキーワードに反応します。\n\n※本番では、夢カナ留学の社内ナレッジとZoho CRMの${U.name.split(" ")[0]}さんの情報を参照して、どんな質問にもAIが回答します。回答できない内容は自動でカウンセラーに引き継がれます。`,
+    text:`ご質問ありがとうございます！\nこのデモでは「ビザ」「課題」「レッスン」「渡航日」「保険」「持ち物」「仕事」「英語学習」「カウンセラー」などのキーワードに反応します。\n\n※本番では、夢カナ留学の社内ナレッジと${U.name.split(" ")[0]}さんの登録情報を参照して、どんな質問にもAIが回答します。回答できない内容は自動でカウンセラーに引き継がれます。`,
     actions:[{label:"ビザの準備は？",act:()=>{document.getElementById("aic-input").value="ビザの準備は何をすればいい？";aiSend()}},{label:"次のレッスンは？",act:()=>{document.getElementById("aic-input").value="次のレッスンはいつ？";aiSend()}}]};
 }
 
