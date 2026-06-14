@@ -1,0 +1,7 @@
+# エディタ・OS
+.DS_Store
+.claude/
+
+# 社内向け資料（公開しない）
+.private/
+README.internal.md
