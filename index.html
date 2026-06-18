@@ -323,6 +323,53 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 .aic-send:hover{filter:brightness(1.08)}
 .aic-note{font-size:.6rem;color:var(--ink-soft);text-align:center;padding:0 12px 9px;background:#fff}
 
+/* ============ 通知ベル / アラート ============ */
+.topbar-bell{position:relative;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);transition:.18s;flex-shrink:0}
+.topbar-bell:hover{background:var(--blue-bg);color:var(--navy)}
+.topbar-bell svg{width:22px;height:22px}
+.bell-badge{position:absolute;top:3px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-family:var(--font-en);font-size:.62rem;font-weight:800;display:none;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;line-height:1}
+.bell-badge.show{display:flex}
+.topbar-bell.has-urgent{color:var(--red)}
+.topbar-bell.has-urgent svg{animation:bellring 2.4s ease-in-out infinite;transform-origin:50% 4px}
+@keyframes bellring{0%,90%,100%{transform:rotate(0)}92%{transform:rotate(-12deg)}95%{transform:rotate(10deg)}98%{transform:rotate(-5deg)}}
+
+.notif-panel{position:fixed;top:60px;right:18px;z-index:1200;width:362px;max-width:calc(100vw - 24px);max-height:min(560px,calc(100vh - 90px));background:#fff;border-radius:16px;box-shadow:0 16px 48px rgba(14,30,60,.22);display:none;flex-direction:column;overflow:hidden;animation:fadeup .2s ease}
+.notif-panel.open{display:flex}
+.notif-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);flex-shrink:0}
+.notif-head .t{font-weight:800;color:var(--navy);font-size:.95rem;display:flex;align-items:center;gap:8px}
+.notif-head .read-all{font-size:.7rem;font-weight:700;color:var(--ink-soft);padding:5px 10px;border-radius:var(--pill)}
+.notif-head .read-all:hover{color:var(--navy);background:var(--blue-bg)}
+.notif-list{overflow-y:auto;padding:8px}
+.notif-item{display:flex;gap:11px;padding:12px;border-radius:12px;cursor:pointer;transition:.15s;align-items:flex-start}
+.notif-item:hover{background:var(--blue-bg)}
+.notif-item .nic{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.notif-item.urgent .nic{background:#fbe9e9}
+.notif-item.important .nic{background:#fdeae3}
+.notif-item.info .nic{background:var(--blue-bg)}
+.notif-item .nbody{flex:1;min-width:0}
+.notif-item .nt{font-size:.83rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.notif-item .nb{font-size:.75rem;color:var(--ink-soft);margin-top:2px;line-height:1.5}
+.notif-item .unread-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:6px}
+.notif-lvl{font-size:.58rem;font-weight:800;border-radius:var(--pill);padding:2px 7px}
+.notif-lvl.urgent{background:var(--red);color:#fff}
+.notif-lvl.important{background:#fdeae3;color:var(--orange-dark)}
+.notif-empty{padding:40px 20px;text-align:center;color:var(--ink-soft);font-size:.82rem}
+
+/* 緊急・重要のポップアップ */
+.notif-pop{position:fixed;top:72px;right:18px;z-index:1300;display:flex;flex-direction:column;gap:10px;width:344px;max-width:calc(100vw - 24px);pointer-events:none}
+.pop-card{background:#fff;border-radius:14px;box-shadow:0 12px 36px rgba(14,30,60,.25);padding:14px;display:flex;gap:11px;align-items:flex-start;border-left:5px solid var(--orange);pointer-events:auto;animation:popin .35s cubic-bezier(.2,.9,.3,1.15);cursor:pointer}
+.pop-card.urgent{border-left-color:var(--red)}
+@keyframes popin{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+.pop-card .pic{font-size:1.3rem;flex-shrink:0;line-height:1.35}
+.pop-card .pbody{flex:1;min-width:0}
+.pop-card .ptag{font-size:.6rem;font-weight:800;letter-spacing:.05em}
+.pop-card.urgent .ptag{color:var(--red)}
+.pop-card.important .ptag{color:var(--orange-dark)}
+.pop-card .pt{font-size:.86rem;font-weight:800;color:var(--ink);margin:2px 0}
+.pop-card .pb{font-size:.76rem;color:var(--ink-soft);line-height:1.5}
+.pop-card .pclose{flex-shrink:0;color:#c3c9d4;font-size:1rem;padding:0 2px;align-self:flex-start}
+.pop-card .pclose:hover{color:var(--red)}
+
 /* ============ レスポンシブ ============ */
 @media(max-width:900px){
   .layout{flex-direction:column;padding:16px 14px 96px}
@@ -341,6 +388,8 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   .topbar-user{display:none}
   #ai-fab{bottom:86px;right:16px;width:56px;height:56px;font-size:1.2rem}
   #ai-chat{right:14px;bottom:152px;height:480px;max-height:calc(100vh - 230px)}
+  .notif-panel{top:58px;right:8px;left:8px;width:auto;max-width:none}
+  .notif-pop{top:70px;right:8px;left:8px;width:auto;max-width:none}
 }
 </style>
 </head>
@@ -383,6 +432,10 @@ input,select,textarea{font-family:inherit;font-size:1rem}
       <span class="topbar-portal">Member Portal</span>
     </div>
     <div class="topbar-right">
+      <button class="topbar-bell" id="tb-bell" onclick="toggleNotif(event)" aria-label="お知らせ・アラート">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="bell-badge" id="bell-badge"></span>
+      </button>
       <div class="topbar-user">
         <div class="nm" id="tb-name"></div>
         <div class="id" id="tb-id"></div>
@@ -541,6 +594,17 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 
   <!-- モバイル下部ナビ -->
   <nav class="bottomnav"><div class="bottomnav-inner" id="bottomnav"></div></nav>
+
+  <!-- 通知パネル -->
+  <div class="notif-panel" id="notif-panel">
+    <div class="notif-head">
+      <div class="t">🔔 お知らせ・アラート</div>
+      <button class="read-all" onclick="markAllRead()">すべて既読</button>
+    </div>
+    <div class="notif-list" id="notif-list"></div>
+  </div>
+  <!-- 緊急・重要ポップアップ -->
+  <div class="notif-pop" id="notif-pop"></div>
 
   <!-- AI相談所 -->
   <button id="ai-fab" onclick="toggleAI()">💬<span>AI相談</span></button>
@@ -785,6 +849,7 @@ function enterApp(){
   document.getElementById("app").style.display="block";
   document.getElementById("ai-fab").classList.add("visible");
   renderAll();
+  setTimeout(showUrgentPopups, 600);
 }
 
 /* ===================== 描画 ===================== */
@@ -860,6 +925,8 @@ function renderDashboard(){
   ];
   document.getElementById("quicklinks").innerHTML = QL.map(q=>
     `<button class="qlink" onclick="${q.act}"><span class="ic" style="background:${q.c}">${q.icon}</span>${q.t}</button>`).join("");
+
+  renderNotifications();
 }
 
 /* ---- スケジュール（固定予定＋自分の予約を統合） ---- */
@@ -1142,6 +1209,116 @@ function renderProfile(){
       <button class="btn btn-ghost btn-sm" onclick="nav('booking')">面談を予約する</button>
     </div>`;
 }
+
+/* ===================== 通知・アラート =====================
+   会員データ（ToDo・期限・予定・渡航日）から自動でアラートを生成。
+   level: urgent(緊急) / important(重要) / info(お知らせ)。
+   緊急・重要はログイン時にポップアップ表示。本番ではCRM/APIの
+   イベントやプッシュ通知と連携する想定。 */
+const ALERT_ORDER = {urgent:0, important:1, info:2};
+function getReadAlerts(){return store.get("readAlerts",[])}
+function getPoppedAlerts(){return store.get("poppedAlerts",[])}
+
+function buildAlerts(){
+  const a=[];
+  const todos=getTodos();
+  // 期限超過のToDo → 緊急
+  todos.filter(t=>!t.done&&daysUntil(t.due)<0).forEach(t=>a.push({
+    id:"todo-od-"+t.id, level:"urgent", icon:"⏰",
+    title:"期限超過のタスクがあります", body:`「${t.t}」の期限（${fmtMD(t.due)}）が過ぎています`, go:"todo"}));
+  // 書類提出期限が近い
+  const dd=daysUntil(U.docDeadline);
+  if(dd>=0&&dd<=14)a.push({
+    id:"docdl", level: dd<=3?"urgent":"important", icon:"📄",
+    title:"書類提出期限が近づいています", body:`提出期限まであと${dd}日（${fmtFull(U.docDeadline)}）`, go:"todo"});
+  // 渡航が近い
+  const dep=daysUntil(U.departureDate);
+  if(dep>=0&&dep<=30)a.push({
+    id:"departure", level: dep<=7?"urgent":"important", icon:"✈️",
+    title:"渡航が近づいています", body:`出発まであと${dep}日（${fmtFull(U.departureDate)}）。最終チェックを進めましょう`, go:"profile"});
+  // まもなく期限のToDo（3日以内）
+  todos.filter(t=>!t.done&&daysUntil(t.due)>=0&&daysUntil(t.due)<=3).forEach(t=>a.push({
+    id:"todo-soon-"+t.id, level:"important", icon:"✅",
+    title:"まもなく期限のタスク", body:`「${t.t}」期限 ${fmtMD(t.due)}`, go:"todo"}));
+  // 直近の予定（24時間以内）
+  const next=allScheduleItems()[0];
+  if(next&&daysUntil(next.date)<=1)a.push({
+    id:"sched-"+next.date+next.time, level:"important", icon:"📅",
+    title:"まもなく予定があります", body:`${next.t}（${fmtMD(next.date)} ${next.time}〜）`, go:"schedule"});
+  // お知らせ・イベント → info
+  NEWS.filter(n=>daysUntil(n.date)>=0).forEach((n,i)=>a.push({
+    id:"news-"+i, level:"info", icon:"📢",
+    title:n.type, body:n.title, go:"dashboard"}));
+  return a.sort((x,y)=>ALERT_ORDER[x.level]-ALERT_ORDER[y.level]);
+}
+
+function renderNotifications(){
+  if(!document.getElementById("bell-badge"))return;
+  const alerts=buildAlerts();
+  const read=getReadAlerts();
+  const unread=alerts.filter(a=>!read.includes(a.id));
+  const badge=document.getElementById("bell-badge");
+  const bell=document.getElementById("tb-bell");
+  badge.textContent=unread.length>9?"9+":unread.length;
+  badge.classList.toggle("show",unread.length>0);
+  bell.classList.toggle("has-urgent",unread.some(a=>a.level==="urgent"));
+  const LBL={urgent:"緊急",important:"重要"};
+  document.getElementById("notif-list").innerHTML = alerts.length? alerts.map(a=>`
+    <div class="notif-item ${a.level}" onclick="openAlert('${a.id}')">
+      <div class="nic">${a.icon}</div>
+      <div class="nbody">
+        <div class="nt">${LBL[a.level]?`<span class="notif-lvl ${a.level}">${LBL[a.level]}</span>`:""}${esc(a.title)}</div>
+        <div class="nb">${esc(a.body)}</div>
+      </div>
+      ${read.includes(a.id)?"":'<span class="unread-dot"></span>'}
+    </div>`).join("") : `<div class="notif-empty">新しいお知らせはありません 🎉</div>`;
+}
+function toggleNotif(e){
+  if(e)e.stopPropagation();
+  const p=document.getElementById("notif-panel");
+  p.classList.toggle("open");
+  if(p.classList.contains("open"))renderNotifications();
+}
+function closeNotif(){document.getElementById("notif-panel").classList.remove("open")}
+function markRead(ids){
+  const read=getReadAlerts();
+  ids.forEach(id=>{if(!read.includes(id))read.push(id)});
+  store.set("readAlerts",read);
+  renderNotifications();
+}
+function markAllRead(){markRead(buildAlerts().map(a=>a.id))}
+function openAlert(id){
+  const a=buildAlerts().find(x=>x.id===id);
+  markRead([id]);dismissPop(id);closeNotif();
+  if(a&&a.go)nav(a.go);
+}
+function dismissPop(id){
+  const popped=getPoppedAlerts();
+  if(!popped.includes(id)){popped.push(id);store.set("poppedAlerts",popped)}
+}
+function showUrgentPopups(){
+  const popped=getPoppedAlerts();
+  const items=buildAlerts().filter(a=>a.level!=="info"&&!popped.includes(a.id)).slice(0,3);
+  const wrap=document.getElementById("notif-pop");
+  wrap.innerHTML="";
+  if(!items.length)return;
+  const LBL={urgent:"● 緊急のお知らせ", important:"● 重要なお知らせ"};
+  items.forEach(a=>{
+    const c=document.createElement("div");
+    c.className="pop-card "+a.level;
+    c.innerHTML=`<div class="pic">${a.icon}</div>
+      <div class="pbody"><div class="ptag">${LBL[a.level]}</div><div class="pt">${esc(a.title)}</div><div class="pb">${esc(a.body)}</div></div>
+      <button class="pclose" aria-label="閉じる">✕</button>`;
+    c.querySelector(".pclose").onclick=ev=>{ev.stopPropagation();dismissPop(a.id);c.remove()};
+    c.onclick=()=>{dismissPop(a.id);markRead([a.id]);c.remove();if(a.go)nav(a.go)};
+    wrap.appendChild(c);
+  });
+}
+// パネル外をクリックで閉じる
+document.addEventListener("click",e=>{
+  const p=document.getElementById("notif-panel");
+  if(p&&p.classList.contains("open")&&!p.contains(e.target)&&!e.target.closest("#tb-bell"))closeNotif();
+});
 
 /* ===================== AI相談所 =====================
    デモではキーワードルール＋会員データで回答を生成。
